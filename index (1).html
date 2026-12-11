@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de precios | Nacho Dorrego</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fondo:#f1f4f7; --tarjeta:#ffffff; --tinta:#14202b; --suave:#5a6b7b;
+    --azul:#16365c; --etiqueta:#ffd23f; --linea:#d9e0e7; --verde:#1f8f4e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fondo);color:var(--tinta);font-family:"Archivo",system-ui,sans-serif;line-height:1.5}
+  header{background:var(--azul);color:#fff;padding:28px 20px 24px}
+  .wrap{max-width:1100px;margin:0 auto}
+  header h1{margin:0;font-size:clamp(1.6rem,5vw,2.4rem);font-weight:800;letter-spacing:-.01em}
+  header p{margin:6px 0 0;color:#c4d3e3;max-width:50ch}
+
+  .barra{position:sticky;top:0;z-index:5;background:var(--fondo);padding:14px 20px 10px;border-bottom:1px solid var(--linea)}
+  .barra .wrap{display:flex;flex-direction:column;gap:10px}
+  #buscar{width:100%;padding:12px 14px;font:inherit;border:1px solid var(--linea);border-radius:8px;background:#fff;color:var(--tinta)}
+  #buscar:focus-visible,.consultar:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+
+  main{padding:22px 20px 60px}
+  .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .producto{background:var(--tarjeta);border:1px solid var(--linea);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .foto{position:relative;aspect-ratio:4/3;background:#e3e9ef;display:flex;align-items:center;justify-content:center;color:var(--suave);font-weight:600}
+  .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .info h2{margin:0;font-size:1.1rem;font-weight:800;line-height:1.25}
+  .info p{margin:0;color:var(--suave);font-size:.93rem;flex:1}
+  .precio{align-self:flex-start;margin-top:8px;background:var(--etiqueta);color:var(--tinta);font-weight:800;font-size:1.45rem;padding:4px 16px 4px 22px;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%)}
+  .consultar{margin-top:10px;display:block;text-align:center;text-decoration:none;font-weight:600;color:#fff;background:var(--verde);padding:11px;border-radius:8px}
+  .consultar:hover{filter:brightness(1.08)}
+  .producto.sin-stock .foto::after{content:"Sin stock";position:absolute;top:10px;left:10px;z-index:1;background:#c62828;color:#fff;font-weight:800;font-size:.9rem;padding:5px 12px;border-radius:6px}
+  #vacio{display:none;text-align:center;color:var(--suave);padding:40px 0}
+  footer{text-align:center;color:var(--suave);font-size:.85rem;padding:0 20px 30px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Nacho Dorrego Store</h1>
+    <p>Productos para el hogar. Tocá “Consultar” en el que te interese y te respondemos por WhatsApp.</p>
+  </div>
+</header>
+
+<div class="barra">
+  <div class="wrap">
+    <input id="buscar" type="search" placeholder="Buscar producto (ej: colchón, termotanque)" aria-label="Buscar producto">
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="grilla" id="grilla">
+
+      <!-- ============================================================
+           PRODUCTOS
+           Para agregar uno nuevo: copiá desde <article> hasta </article>,
+           pegalo debajo y cambiá: la imagen (src), el nombre (h2),
+           la descripción (p) y el precio.
+           SIN STOCK: cambiá <article class="producto"> por
+           <article class="producto sin-stock">. Cuando vuelva a haber,
+           borrá "sin-stock".
+           El buscador encuentra el producto solo por su texto.
+           Las imágenes van en la carpeta "img" junto a este archivo.
+           ============================================================ -->
+
+      <article class="producto">
+        <div class="foto">Colchón<img src="combo.jpeg" alt="Colchón de espuma 1 plaza" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <h2>Colchon Elite Everest</h2>
+          <p>Europillow Densidad 24, 190 x 80 x 24 cm. Hasta 100kg</p>
+          <div class="precio">$230.000</div>
+          <a class="consultar" href="#">Consultar</a>
+        </div>
+      </article>
+
+      <article class="producto">
+        <div class="foto">Somier<img src="combo.jpeg" alt="Somier 2 plazas" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <h2>Colchon + Sommier Elite Everest</h2>
+          <p>Europillow 190 x 80 x 54 cm. Tela Brocato Jacquar</p>
+          <div class="precio">$320.000</div>
+          <a class="consultar" href="#">Consultar</a>
+        </div>
+      </article>
+
+      <article class="producto">
+        <div class="foto">Termotanque<img src="termotanque.jpeg" alt="Termotanque eléctrico 80 litros" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <h2>Termotanque Ecomax 80L Superior</h2>
+          <p>Multigas Tanque enlozado. Carga superior. 80L</p>
+          <div class="precio">$295.000</div>
+          <a class="consultar" href="#">Consultar</a>
+        </div>
+      </article>
+
+      <article class="producto">
+        <div class="foto">Sombrilla<img src="sombrilla.jpeg" alt="Lavarropas automático 7 kg" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <h2>Sombrilla Alumel 2 mts Fija</h2>
+          <p>Aluminio pulido. Tela reforzada. Artículo 315</p>
+          <div class="precio">$320.000</div>
+          <a class="consultar" href="#">Consultar</a>
+        </div>
+      </article>
+
+      <article class="producto">
+        <div class="foto">Sillon<img src="reposera.jpeg" alt="Horno eléctrico 50 litros" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <h2>Sillon Alumel</h2>
+          <p>Artículo 150. 5 Posiciones. Peso max: 140kg. Aluminio pulido</p>
+          <div class="precio">$175.000</div>
+          <a class="consultar" href="#">Consultar</a>
+        </div>
+      </article>
+
+      <article class="producto">
+        <div class="foto">Conservadora<img src="conservadora.jpeg" alt="Horno eléctrico 50 litros" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <h2>Conservadora Custer 38L</h2>
+          <p>Con ruedas y manija extensible</p>
+          <div class="precio">$130.000</div>
+          <a class="consultar" href="#">Consultar</a>
+        </div>
+      </article>
+
+
+      <article class="producto">
+        <div class="foto">Fogonero<img src="ñuke100.jpeg" alt="Horno eléctrico 50 litros" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <h2>Fogonero Ñuke</h2>
+          <p>Incluye 2 emparrillados, cruz asador, pala, atizador y plancha</p>
+          <div class="precio">$690.000</div>
+          <a class="consultar" href="#">Consultar</a>
+        </div>
+      </article>
+
+
+      <article class="producto">
+        <div class="foto">Silla<img src="sillaMadera.jpeg" alt="Horno eléctrico 50 litros" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <h2>Silla plegable Madera</h2>
+          <p>Pintadas con piolipropileno. Resistentes a los rayos UV y al agua. Apta exterior</p>
+          <div class="precio">$120.000</div>
+          <a class="consultar" href="#">Consultar</a>
+        </div>
+      </article>
+
+
+      <article class="producto">
+        <div class="foto">fogon<img src="fogonÑuke.jpeg" alt="Horno eléctrico 50 litros" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <h2>Fogon Ñuke huapi 50</h2>
+          <p>2 Parrillas desmontables. Plegable y portatil. A leña. Ideal camping</p>
+          <div class="precio">$220.000</div>
+          <a class="consultar" href="#">Consultar</a>
+        </div>
+      </article>
+
+      <article class="producto">
+        <div class="foto">fogon<img src="Hummer.jpeg" alt="Horno eléctrico 50 litros" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <h2>Fogon Tromen Hummer</h2>
+          <p>Fogon + Parrilla. Parrilla regulable en altura. A leña con ruedas</p>
+          <div class="precio">$2.800.000</div>
+          <a class="consultar" href="#">Consultar</a>
+        </div>
+      </article>
+
+
+      <article class="producto">
+        <div class="foto">parrilla<img src="ÑukeAlamo.jpeg" alt="Horno eléctrico 50 litros" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <h2>Parrilla Ñuke Alamo</h2>
+          <p>Ancho 70. Emparrillado desmontable a leña</p>
+          <div class="precio">$350.000</div>
+          <a class="consultar" href="#">Consultar</a>
+        </div>
+      </article>
+
+
+      <article class="producto">
+        <div class="foto">parrilla ruedas<img src="BBQ.jpeg" alt="Horno eléctrico 50 litros" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <h2>Parrilla con ruedas BBQ</h2>
+          <p>Area de coccion: 55 x 42cm. Con estante</p>
+          <div class="precio">$240.000</div>
+          <a class="consultar" href="#">Consultar</a>
+        </div>
+      </article>
+
+
+      <article class="producto">
+        <div class="foto">Heladera<img src="heladera.jpeg" alt="Horno eléctrico 50 litros" loading="lazy" onerror="this.remove()"></div>
+        <div class="info">
+          <h2>Heladera Kultek 420L</h2>
+          <p>No frost. Inverter. Panel touch. 178 x 71 x 68.5 cm</p>
+          <div class="precio">$1.145.000</div>
+          <a class="consultar" href="#">Consultar</a>
+        </div>
+      </article>
+
+
+
+      <!-- ========== FIN DE PRODUCTOS ========== -->
+
+    </div>
+    <p id="vacio">No encontramos productos con esa búsqueda. Probá con otra palabra.</p>
+  </div>
+</main>
+
+<footer>Los precios pueden cambiar sin previo aviso. Consultá disponibilidad por WhatsApp.</footer>
+
+<script>
+  // ===== CONFIGURACIÓN =====
+  // Número de WhatsApp con código de país, sin + ni espacios
+  var WHATSAPP = "5492262507762";
+  // =========================
+
+  var productos = Array.prototype.slice.call(document.querySelectorAll(".producto"));
+  var buscar = document.getElementById("buscar");
+  var vacio = document.getElementById("vacio");
+
+  // Botón "Consultar": arma el mensaje con el nombre y el precio del producto
+  productos.forEach(function (p) {
+    var nombre = p.querySelector("h2").textContent.trim();
+    var precio = p.querySelector(".precio").textContent.trim();
+    var texto = "Hola! Quiero consultar por: " + nombre + " (" + precio + ")";
+    p.querySelector(".consultar").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
+    p.querySelector(".consultar").target = "_blank";
+    p.querySelector(".consultar").rel = "noopener";
+  });
+
+  function normalizar(s) {
+    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function filtrar() {
+    var q = normalizar(buscar.value.trim());
+    var visibles = 0;
+    productos.forEach(function (p) {
+      var mostrar = !q || normalizar(p.textContent).indexOf(q) !== -1;
+      p.style.display = mostrar ? "" : "none";
+      if (mostrar) visibles++;
+    });
+    vacio.style.display = visibles ? "none" : "block";
+  }
+
+  buscar.addEventListener("input", filtrar);
+</script>
+</body>
+</html>
